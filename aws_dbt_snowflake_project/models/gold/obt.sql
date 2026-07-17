@@ -1,4 +1,6 @@
-{% set congigs = [
+{# This file, obt.sql, defines our Gold layer “One Big Table” (OBT) model in dbt. It dynamically joins all your Silver‑layer tables (bookings, listings, and hosts) into one unified dataset using Jinja templating. #}
+
+{% set configs = [
     {
         "table" : "AIRBNB.SILVER.SILVER_BOOKINGS",
         "columns" : "SILVER_bookings.*",
@@ -21,11 +23,11 @@
 
 
 SELECT 
-    {% for config in congigs %}
+    {% for config in configs %}
         {{ config['columns'] }}{% if not loop.last %},{% endif %}
     {% endfor %}
 FROM
-    {% for config in congigs %}
+    {% for config in configs %}
     {% if loop.first %}
       {{ config['table'] }} AS {{ config['alias'] }}
     {% else %}
